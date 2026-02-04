@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Chrome DevTools MCP</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            background: #ff5252;
+        }
+        
+        .info {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            border-left: 4px solid #4ecdc4;
+        }
+        
+        .slow-element {
+            background: #orange;
+            height: 200px;
+            transition: all 3s ease;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .spinner {
+            display: none;
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-top: 5px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛠️ Test Chrome DevTools MCP</h1>
+        
+        <div class="info">
+            <p><strong>Page test</strong> pour valider les capacités du MCP Chrome DevTools :</p>
+            <ul>
+                <li>Performance monitoring</li>
+                <li>Network analysis</li>
+                <li>Console logging</li>
+                <li>Element inspection</li>
+                <li>JavaScript execution</li>
+            </ul>
+        </div>
+        
+        <button class="button" onclick="logMessage()">📝 Test Console Logging</button>
+        <button class="button" onclick="triggerError()">❌ Test Error Handling</button>
+        <button class="button" onclick="loadSlowElement()">⏳ Test Performance</button>
+        <button class="button" onclick="makeNetworkCall()">🌐 Test Network</button>
+        
+        <div id="slow-element" class="slow-element"></div>
+        <div class="spinner" id="spinner"></div>
+        
+        <div class="info">
+            <p id="status">Ready for DevTools analysis! 🚀</p>
+        </div>
+    </div>
+
+    <script>
+        console.log('🚀 Page loaded - DevTools MCP test ready!');
+        
+        function logMessage() {
+            console.log('✅ Test message from DevTools MCP test');
+            console.warn('⚠️ Warning test message');
+            console.error('❌ Error test message');
+            document.getElementById('status').textContent = 'Console messages sent! Check DevTools.';
+        }
+        
+        function triggerError() {
+            try {
+                undefined.property.access;
+            } catch (error) {
+                console.error('🐛 Intentional error for testing:', error);
+                document.getElementById('status').textContent = 'Error triggered for DevTools analysis.';
+            }
+        }
+        
+        function loadSlowElement() {
+            document.getElementById('spinner').style.display = 'block';
+            document.getElementById('status').textContent = 'Performance test running...';
+            
+            // Simulate slow operation
+            setTimeout(() => {
+                const element = document.getElementById('slow-element');
+                element.style.background = 'linear-gradient(45deg, #ff6b6b, #4ecdc4)';
+                element.style.transform = 'scale(1.1)';
+                
+                document.getElementById('spinner').style.display = 'none';
+                document.getElementById('status').textContent = 'Performance test complete!';
+            }, 2000);
+        }
+        
+        function makeNetworkCall() {
+            document.getElementById('status').textContent = 'Making network request...';
+            
+            fetch('https://httpbin.org/delay/1')
+                .then(response => response.json())
+                .then(data => {
+                    console.log('📡 Network call successful:', data);
+                    document.getElementById('status').textContent = 'Network request complete! Check DevTools Network tab.';
+                })
+                .catch(error => {
+                    console.error('📡 Network call failed:', error);
+                    document.getElementById('status').textContent = 'Network request failed.';
+                });
+        }
+        
+        // Simulate some performance metrics
+        performance.mark('page-load-start');
+        window.addEventListener('load', () => {
+            performance.mark('page-load-end');
+            performance.measure('page-load', 'page-load-start', 'page-load-end');
+            console.log('📊 Page load performance measured');
+        });
+    </script>
+</body>
+</html>
